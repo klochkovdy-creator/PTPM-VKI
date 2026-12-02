@@ -81,6 +81,24 @@ class TestTriangleIntegration(unittest.TestCase):
         call_args = mock_service.send_data.call_args[0][0]
         self.assertIn("Not a triangle", call_args)
     
+    def test_caching_skips_classify_on_second_call(self):
+        mock_ui = Mock(spec=ConsoleUserInterface)
+        mock_ui.get_input.return_value = (3.0, 4.0, 5.0)
+        
+        mock_service = Mock(spec=EmailService)
+        mock_service.send_data.return_value = True
+        
+        with patch.object(Triangle, 'classify', wraps=Triangle.classify) as spy_classify:
+            controller = TriangleController(mock_ui, mock_service, self.db)
+            
+            first_result = controller.process()
+            second_result = controller.process()
+        
+        self.assertEqual(first_result, "Scalene")
+        self.assertEqual(second_result, "Scalene")
+        spy_classify.assert_called_once()
+        self.assertEqual(mock_service.send_data.call_count, 2)
+    
     @patch('builtins.input', side_effect=['6', '8', '10'])
     def test_console_user_interface_integration(self, mock_input):
         ui = ConsoleUserInterface()
