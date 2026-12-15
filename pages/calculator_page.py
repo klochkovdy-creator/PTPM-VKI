@@ -10,7 +10,7 @@ class CalculatorPage:
     _SECOND_NUMBER = (By.CSS_SELECTOR, "input[ng-model='second']")
     _OPERATION_SELECT = (By.CSS_SELECTOR, "select[ng-model='operator']")
     _GO_BUTTON = (By.ID, "gobutton")
-    _RESULT = (By.CSS_SELECTOR, "h2.ng-binding")
+    _RESULT = (By.TAG_NAME, "h2")
     
     def __init__(self, driver):
         self.driver = driver
