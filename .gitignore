@@ -23,6 +23,15 @@ wheels/
 .installed.cfg
 *.egg
 
+# Coverage
+.coverage
+htmlcov/
+*.html
+*.css
+*.js
+*.png
+status.json
+
 # Database
 *.db
 *.sqlite
