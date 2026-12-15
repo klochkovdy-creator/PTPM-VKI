@@ -7,10 +7,10 @@ class CalculatorPage:
     
     _URL = "https://www.globalsqa.com/angularJs-protractor/SimpleCalculator/"
     
-    _FIRST_NUMBER = (By.CSS_SELECTOR, "input[ng-model='first']")
-    _SECOND_NUMBER = (By.CSS_SELECTOR, "input[ng-model='second']")
-    _OPERATION_SELECT = (By.CSS_SELECTOR, "select[ng-model='operator']")
-    _RESULT = (By.TAG_NAME, "h2")
+    _FIRST_NUMBER = (By.CSS_SELECTOR, "input[ng-model='a']")
+    _SECOND_NUMBER = (By.CSS_SELECTOR, "input[ng-model='b']")
+    _OPERATION_SELECT = (By.CSS_SELECTOR, "select[ng-model='operation']")
+    _RESULT = (By.CSS_SELECTOR, "b.result")
     
     def __init__(self, driver):
         self.driver = driver
@@ -34,7 +34,7 @@ class CalculatorPage:
     def select_operation(self, operation):
         element = self.driver.find_element(*self._OPERATION_SELECT)
         select = Select(element)
-        select.select_by_visible_text(operation)
+        select.select_by_value(operation)
         time.sleep(0.5)
     
     def get_result(self):
